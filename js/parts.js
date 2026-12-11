@@ -5,9 +5,9 @@ window.BW = window.BW || {};
   'use strict';
 
   const P = BW.PALETTE = {
-    desk: '#0b0f15', mask: '#1d6a38', mask2: '#1b6335', maskHi: '#237643',
+    desk: '#0b0f15', mask: '#0e7c8f', mask2: '#0c7183', maskHi: '#1691a5',
     edge: '#b9a874', edgeDark: '#8a7b50',
-    copper: '#3f9d5d', copperHi: '#4fb06c',
+    copper: '#35a9bf', copperHi: '#5cc3d6',
     gold: '#d8b25c', goldHi: '#f0d17f', goldDark: '#a5843b',
     tin: '#c9cdd3', tinHi: '#eef0f3', tinDark: '#8d939b',
     silk: '#e9ecdf',

@@ -43,6 +43,20 @@ window.BW = window.BW || {};
       }
       return { body: [-0.72, -0.95, 0.72, 0.95], paddle: [-0.32, -0.5, 0.32, 0.5], die: [-0.26, -0.36, 0.26, 0.36], leads };
     }
+    if (pkg === 'dip') {
+      // Long body; 7 representative legs per side (the real chip has 14).
+      for (let k = 0; k < 7; k++) {
+        const s = -0.9 + k * 0.3;
+        add(s - 0.05, -0.95, s + 0.05, -0.4, [s, -0.4]);
+        add(s - 0.05, 0.4, s + 0.05, 0.95, [s, 0.4]);
+      }
+      return { body: [-1.05, -0.55, 1.05, 0.55], paddle: [-0.32, -0.25, 0.32, 0.25], die: [-0.26, -0.2, 0.26, 0.2], leads };
+    }
+    if (pkg === 'sot23') {
+      for (const s of [-0.55, 0, 0.55]) add(s - 0.07, 0.4, s + 0.07, 1.0, [s, 0.4]);
+      for (const s of [-0.55, 0.55]) add(s - 0.07, -1.0, s + 0.07, -0.4, [s, -0.4]);
+      return { body: [-0.8, -0.5, 0.8, 0.5], paddle: [-0.42, -0.3, 0.42, 0.3], die: [-0.32, -0.22, 0.32, 0.22], leads };
+    }
     // sot223: three leads on one side, a big tab on the other.
     for (const s of [-0.6, 0, 0.6]) add(s - 0.09, 0.45, s + 0.09, 1.2, [s, 0.45]);
     return {
@@ -103,7 +117,9 @@ window.BW = window.BW || {};
       ? L.frame.desc + ' In a QFN the paddle is exposed underneath and soldered to the board to shed heat.'
       : chip.pkg === 'sot223'
         ? L.frame.desc + ' Here the paddle continues into the big tab, which doubles as a heatsink.'
-        : L.frame.desc;
+        : chip.pkg === 'dip'
+          ? L.frame.desc + ' In a DIP the leads are long legs that pass through holes in the board (or into a socket).'
+          : L.frame.desc;
     layer('frame', { desc: frameDesc });
     for (const ld of g.leads) box(ld.r, Z.frame, 2, '#d39556', '#8e5a2c', '#a86f38');
     box(g.paddle, Z.frame, 2, '#c98a4b', '#8e5a2c', '#a86f38');

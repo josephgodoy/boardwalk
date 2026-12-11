@@ -128,22 +128,32 @@
     }
     return out;
   }
-  const pwrHalo = halo(leds.pwr, board, 3), statHalo = halo(leds.stat, board, 3);
-  const GREEN = BW.pack('#c9ffd0'), AMBER = BW.pack('#ffe6a6'), AMBER_OFF = BW.pack('#6e4512');
-  function glow(out, lens, hal, color, tint) {
-    for (const i of lens) out[i] = color;
-    for (const i of hal) out[i] = mixTint(out[i], tint);
+  const halos = { on: halo(leds.on, board, 3), l: halo(leds.l, board, 3), tx: halo(leds.tx, board, 2), rx: halo(leds.rx, board, 2) };
+  const C = (h) => BW.pack(h);
+  const LOOK = {
+    on: [C('#c9ffd0'), C('#5bd46a'), C('#2c6b34')],
+    l: [C('#ffe6a6'), C('#e8a33a'), C('#6e4512')],
+    tx: [C('#fff4b8'), C('#e8c53a'), C('#6e5a12')],
+    rx: [C('#fff4b8'), C('#e8c53a'), C('#6e5a12')],
+  };
+  function glow(out, key, lit) {
+    const [on, tint, off] = LOOK[key];
+    if (!lit) { for (const i of leds[key]) out[i] = off; return; }
+    for (const i of leds[key]) out[i] = on;
+    for (const i of halos[key]) out[i] = mixTint(out[i], tint);
   }
   function mixTint(p, t) {
     const r = p & 255, g = (p >> 8) & 255, b = (p >> 16) & 255;
     const tr = t & 255, tg = (t >> 8) & 255, tb = (t >> 16) & 255;
     return ((255 << 24) | (((b + tb) >> 1) << 16) | (((g + tg) >> 1) << 8) | ((r + tr) >> 1)) >>> 0;
   }
-  const GREEN_T = BW.pack('#5bd46a'), AMBER_T = BW.pack('#e8a33a');
+  // ON is steady, L runs the Blink sketch, TX/RX flicker in bursts like serial traffic.
   function boardOverlay(out, S, t) {
-    glow(out, leds.pwr, pwrHalo, GREEN, GREEN_T);
-    if (Math.floor(t / 650) % 2 === 0) glow(out, leds.stat, statHalo, AMBER, AMBER_T);
-    else for (const i of leds.stat) out[i] = AMBER_OFF;
+    glow(out, 'on', true);
+    glow(out, 'l', Math.floor(t / 1000) % 2 === 0);
+    const burst = (t % 4200) < 900;
+    glow(out, 'tx', burst && BW.hash(Math.floor(t / 70), 1, 9) > 0.45);
+    glow(out, 'rx', (t % 4200) > 2100 && (t % 4200) < 2600 && BW.hash(Math.floor(t / 60), 2, 9) > 0.4);
   }
 
   // ---------- Layout ----------

@@ -40,7 +40,7 @@ window.BW = window.BW || {};
     4: '101101111001001', 5: '111100110001110', 6: '011100111101111', 7: '111001010010010',
     8: '111101111101111', 9: '111101111001110',
     '-': '000000111000000', '.': '000000000000010', '/': '001001010100100', '+': '000010111010000',
-    ':': '000010000010000', '_': '000000000000111', ' ': '000000000000000', '°': '010101010000000',
+    ':': '000010000010000', '_': '000000000000111', '~': '000000011110000', ' ': '000000000000000', '°': '010101010000000',
   };
 
   function hash(x, y, s) {
@@ -155,6 +155,16 @@ window.BW = window.BW || {};
             if (g[j * 3 + i] === '1') this.rect(x + (n * 4 + i) * scale, y + j * scale, scale, scale, c);
       }
     }
+    // Text rotated 90° counter-clockwise, reading bottom-to-top from (x, yBottom).
+    textV(s, x, yBottom, c) {
+      s = String(s).toUpperCase();
+      for (let n = 0; n < s.length; n++) {
+        const g = FONT[s[n]] || FONT[' '];
+        for (let j = 0; j < 5; j++)
+          for (let i = 0; i < 3; i++)
+            if (g[j * 3 + i] === '1') this.px(x + j, yBottom - n * 4 - i, c);
+      }
+    }
     textW(s, scale) { return (String(s).length * 4 - 1) * (scale || 1); }
 
     // Record which pixels a drawing function touches.
@@ -235,6 +245,7 @@ window.BW = window.BW || {};
   }
 
   BW.Scene = Scene;
+  BW.inPoly = inPoly;
   BW.pack = pack;
   BW.lighten = lighten;
   BW.darken = darken;
