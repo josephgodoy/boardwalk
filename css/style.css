@@ -1,0 +1,169 @@
+:root {
+  --bg: #07090d;
+  --panel: #10151e;
+  --line: #243046;
+  --text: #d9e1ee;
+  --muted: #7d8aa3;
+  --accent: #fff6a8;
+  --green: #59e36a;
+  --font: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 18px 24px 10px;
+}
+
+.logo {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 #1d6a38, 6px 6px 0 #0b2a17;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tagline b { color: var(--text); font-weight: 600; }
+
+.stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  min-height: 0;
+}
+
+canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#board {
+  cursor: crosshair;
+  box-shadow: 0 0 0 2px #121a26, 0 20px 60px rgba(0, 0, 0, 0.6);
+  touch-action: manipulation;
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 16px 20px;
+}
+.chips-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; }
+.chip-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+.btn {
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  padding: 6px 10px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #000;
+  transition: transform 80ms, border-color 80ms;
+}
+.btn:hover, .btn:focus-visible { border-color: var(--accent); outline: none; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
+.btn .ref { color: var(--accent); margin-right: 6px; }
+kbd {
+  font: inherit;
+  font-size: 10px;
+  border: 1px solid var(--line);
+  padding: 0 4px;
+  margin-left: 6px;
+  color: var(--muted);
+}
+
+/* ---- Tooltip ---- */
+.tip {
+  position: fixed;
+  z-index: 50;
+  max-width: 320px;
+  padding: 10px 12px;
+  background: #0c1118f2;
+  border: 2px solid var(--accent);
+  box-shadow: 4px 4px 0 #000;
+  pointer-events: none;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.tip-cat { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; }
+.tip-name { color: var(--accent); font-size: 14px; font-weight: 700; margin: 2px 0 6px; }
+.tip-name .ref { color: var(--green); margin-left: 8px; font-weight: 400; font-size: 12px; }
+.tip-desc { margin: 0; }
+.tip-cta {
+  margin-top: 8px;
+  color: var(--green);
+  font-weight: 700;
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink { to { visibility: hidden; } }
+
+/* ---- Exploded view ---- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 5, 8, 0.82);
+  padding: 16px;
+}
+.modal[hidden] { display: none; }
+.modal-card {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: 6px 6px 0 #000;
+  padding: 14px 16px 10px;
+  max-width: 100%;
+  animation: pop 160ms steps(4) both;
+}
+@keyframes pop { from { transform: scale(0.92); opacity: 0; } }
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.modal-head h2 { margin: 0; font-size: 18px; color: var(--accent); letter-spacing: 0.06em; }
+.modal-sub { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.modal-hint { margin: 8px 0 0; color: var(--muted); font-size: 11px; text-align: center; }
+#ex-canvas { cursor: crosshair; }
+
+@media (max-width: 640px) {
+  .top { padding: 12px 14px 6px; gap: 6px; }
+  .logo { font-size: 22px; }
+  .tip { max-width: calc(100vw - 24px); }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boardwalk</title>
+  <meta name="description" content="A pixel-art explorer of a printed circuit board. Hover any part to learn what it does; click a chip to explode it.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="logo" aria-label="Boardwalk">BOARDWALK</h1>
+    <p class="tagline">A pixel-art stroll across a circuit board. <b>Hover</b> any part to see what it does. <b>Click</b> a chip to blow it apart.</p>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="board" aria-label="Pixel-art printed circuit board. Hover parts for descriptions; click integrated circuits for an exploded view."></canvas>
+  </main>
+
+  <nav class="chips" aria-label="Integrated circuits">
+    <span class="chips-label">Chips:</span>
+    <div id="chip-buttons" class="chip-buttons"></div>
+  </nav>
+
+  <div id="tip" class="tip" role="tooltip" hidden>
+    <div class="tip-cat" id="tip-cat"></div>
+    <div class="tip-name" id="tip-name"></div>
+    <p class="tip-desc" id="tip-desc"></p>
+    <div class="tip-cta" id="tip-cta" hidden>&#9654; Click to explode</div>
+  </div>
+
+  <div id="exploded" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ex-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="ex-title"></h2>
+          <p id="ex-sub" class="modal-sub"></p>
+        </div>
+        <button id="ex-close" class="btn" type="button">Close <kbd>Esc</kbd></button>
+      </div>
+      <canvas id="ex-canvas" aria-label="Exploded view of the chip: package layers and die floorplan."></canvas>
+      <p class="modal-hint">Hover a layer of the package, or a block on the silicon die.</p>
+    </div>
+  </div>
+
+  <script src="js/pixel.js"></script>
+  <script src="js/info.js"></script>
+  <script src="js/chips.js"></script>
+  <script src="js/parts.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/exploded.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
